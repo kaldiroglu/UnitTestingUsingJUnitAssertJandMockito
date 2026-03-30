@@ -1,4 +1,4 @@
-package org.javaturk.unittest.ch01.isolation.test;
+package org.javaturk.unittest.ch01.isolation.test.isolation;
 
 
 import org.javaturk.unittest.ch01.isolation.domain.*;

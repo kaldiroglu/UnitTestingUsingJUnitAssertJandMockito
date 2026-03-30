@@ -5,6 +5,9 @@ import java.io.IOException;
 
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 public class ExceptionAssertionExample {
 
 	@Test
@@ -45,15 +48,15 @@ public class ExceptionAssertionExample {
 
 	@Test
 	public void test5() throws InterruptedException {
-		// From file:///Users/akin/Development/Java/Lib/AssertJ/assertj-core-3.20.2-javadoc.jar/org/assertj/core/api/Assertions.html#catchThrowable(org.assertj.core.api.ThrowableAssert.ThrowingCallable)
-		TextException textException = catchThrowableOfType(() -> { throw new TextException("boom!", 1, 5); }, TextException.class);
+		TextException textException = assertThrows(TextException.class,
+				() -> { throw new TextException("boom!", 1, 5); });
 		// assertions succeed
 		assertThat(textException).hasMessage("boom!");
 		assertThat(textException.line).isEqualTo(1);
 		assertThat(textException.column).isEqualTo(5);
 
-		// succeeds as catchThrowableOfType returns null when the code does not thrown any exceptions
-		assertThat(catchThrowableOfType(() -> {}, Exception.class)).isNull();
+		// succeeds as the code does not throw any exception
+		assertThatCode(() -> {}).doesNotThrowAnyException();
 
 		// fails as TextException is not a RuntimeException
 //		catchThrowableOfType(() -> { throw new TextException("boom!", 1, 5); }, RuntimeException.class);

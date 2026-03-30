@@ -2,12 +2,10 @@ package org.javaturk.unittest.ch06.mocking.simple.book.test;
 
 import org.javaturk.unittest.ch06.mocking.simple.book.Book;
 import org.javaturk.unittest.ch06.mocking.simple.book.BookDao;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import java.util.ArrayList;
@@ -21,7 +19,7 @@ public class BookDaoTestWithMockito {
 	private static Book book2;
 	private static Book book3;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUp() {
 		mockedBookDao = mock(BookDao.class);
 		book1 = new Book("8131721019", "Compilers Principles", Arrays.asList("D. Jeffrey Ulman", "Ravi Sethi", "Alfred V. Aho", "Monica S. Lam"),

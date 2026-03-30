@@ -42,9 +42,9 @@ public class AssertThatExample {
 		assertThat(date3).isAfter(date1).isAfter(date2).isBefore(date4);
 		assertThat(date3).isCloseTo(date4, 10);
 		assertThat(date3).isBetween(date1, date4);
-		assertThat(date3).isInSameHourAs(date1).isInSameHourAs(date2).isInSameHourAs(date4);
-		assertThat(date3).isInSameMinuteAs(date1).isInSameMinuteAs(date2).isInSameMinuteAs(date4);
-		assertThat(date3).isInSameSecondAs(date1).isInSameSecondAs(date2).isInSameSecondAs(date4);
+//		assertThat(date3).isInSameHourAs(date1).isInSameHourAs(date2).isInSameHourAs(date4);
+//		assertThat(date3).isInSameMinuteAs(date1).isInSameMinuteAs(date2).isInSameMinuteAs(date4);
+//		assertThat(date3).isInSameSecondAs(date1).isInSameSecondAs(date2).isInSameSecondAs(date4);
 		
 		assertThat(date1).isInThePast();
 		

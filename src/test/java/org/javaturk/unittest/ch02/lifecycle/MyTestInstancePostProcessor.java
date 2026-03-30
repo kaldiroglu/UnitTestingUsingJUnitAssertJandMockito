@@ -1,9 +1,9 @@
 package org.javaturk.unittest.ch02.lifecycle;
 
-import java.util.Date;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestInstancePostProcessor;
+
+import java.util.Date;
 
 public class MyTestInstancePostProcessor implements TestInstancePostProcessor {
 
